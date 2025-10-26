@@ -1,0 +1,850 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #f5f5f5;
+    display: grid;
+    grid-template-areas:
+        "header"
+        "main";
+    grid-template-columns: 1fr;
+    grid-template-rows: 60px 1fr;
+    min-height: 100vh;
+}
+
+/* Header */
+.header {
+    grid-area: header;
+    background: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 20px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    position: relative;
+    z-index: 100;
+}
+
+.menu-btn {
+    display: none;
+    background: none;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+    padding: 10px;
+}
+
+.logo img {
+    height: 68px;  /* Cambia este número para hacerlo más grande o pequeño */
+    width: auto;    /* Mantiene las proporciones */
+}
+
+.header-icons {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+}
+
+.icon-btn {
+    background: none;
+    border: none;
+    font-size: 20px;
+    cursor: pointer;
+    padding: 8px;
+    border-radius: 50%;
+    transition: background 0.3s;
+    position: relative;
+}
+
+.icon-btn:hover {
+    background: #f0f0f0;
+}
+
+.profile-btn svg {
+    width: 24px;
+    height: 24px;
+}
+
+/* Menú de perfil */
+.profile-menu {
+    position: absolute;
+    top: 60px;
+    right: 20px;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+    padding: 15px;
+    min-width: 200px;
+    display: none;
+}
+
+.profile-menu.active {
+    display: block;
+}
+
+.profile-info {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    margin-bottom: 10px;
+}
+
+.profile-info strong {
+    font-size: 14px;
+    color: #333;
+}
+
+.profile-info span {
+    font-size: 12px;
+    color: #666;
+}
+
+.profile-menu hr {
+    border: none;
+    border-top: 1px solid #e0e0e0;
+    margin: 10px 0;
+}
+
+.profile-menu button {
+    width: 100%;
+    padding: 10px;
+    background: #e74c3c;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: background 0.3s;
+}
+
+.profile-menu button:hover {
+    background: #c0392b;
+}
+
+
+/* Main Content */
+.main-content {
+    grid-area: main;
+    padding: 30px;
+    overflow-y: auto;
+    max-width: 1200px;  /* Ancho máximo */
+    margin: 0 auto;     /* Centra horizontalmente */
+    width: 100%;
+}
+
+/* Sección de Alertas */
+.alerts-section {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    margin-bottom: 25px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+    max-width: 1000px;     /* Ancho máximo de las alertas */
+    margin-left: auto;     /* Centra */
+    margin-right: auto;    /* Centra */
+    margin-bottom: 25px;
+}
+
+.alerts-section h2 {
+    font-size: 20px;
+    color: #333;
+    margin-bottom: 20px;
+}
+
+.alerts-container {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.alert {
+    padding: 15px 20px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    font-size: 14px;
+}
+
+.alert-icon {
+    font-size: 24px;
+}
+
+.alert-danger {
+    background: #ffe5e5;
+    color: #c33;
+    border-left: 4px solid #e74c3c;
+}
+
+.alert-info {
+    background: #e3f2fd;
+    color: #1976d2;
+    border-left: 4px solid #2196f3;
+}
+
+.alert p {
+    margin: 0;
+    flex: 1;
+}
+
+/* Sección de Acciones Rápidas */
+.quick-actions-section {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    margin-bottom: 25px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+    max-width: 1000px;     /* Ancho máximo */
+    margin-left: auto;     /* Centra */
+    margin-right: auto;    /* Centra */
+    margin-bottom: 25px;
+}
+
+.quick-actions-section h2 {
+    font-size: 20px;
+    color: #333;
+    margin-bottom: 20px;
+}
+
+.actions-container {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    justify-content: center;  /* Centra los botones */
+}
+
+.action-btn {
+    padding: 15px 30px;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.action-primary {
+    background: #a8b7ff;
+    color: #333;
+}
+
+.action-primary:hover {
+    background: #8fa3ff;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+}
+
+/* Sección de Estadísticas */
+.stats-section {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+.stats-section h2 {
+    font-size: 20px;
+    color: #333;
+    margin-bottom: 20px;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+}
+
+.stat-card {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    padding: 20px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    color: white;
+    transition: transform 0.3s;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+}
+
+.stat-icon {
+    font-size: 36px;
+    opacity: 0.9;
+}
+
+.stat-info h3 {
+    font-size: 28px;
+    margin-bottom: 5px;
+}
+
+.stat-info p {
+    font-size: 14px;
+    opacity: 0.9;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    body {
+        grid-template-areas:
+            "header"
+            "main";
+        grid-template-columns: 1fr;
+    }
+
+    .menu-btn {
+        display: block;
+    }
+
+    .sidebar {
+        position: fixed;
+        left: -250px;
+        top: 60px;
+        height: calc(100vh - 60px);
+        transition: left 0.3s;
+        z-index: 50;
+    }
+
+    .sidebar.active {
+        left: 0;
+    }
+
+    .main-content {
+        padding: 20px;
+    }
+
+    .actions-container {
+        flex-direction: column;
+    }
+
+    .action-btn {
+        width: 100%;
+    }
+}
+
+
+/* ============================================
+   ESTILOS PARA CALENDARIO/HORARIO ESTUDIANTE
+   ============================================ */
+
+.calendar-section {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.calendar-section h2 {
+    font-size: 20px;
+    color: #333;
+    margin-bottom: 20px;
+}
+
+.calendar-container {
+    overflow-x: auto;
+}
+
+.schedule-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    font-size: 14px;
+}
+
+.schedule-table thead {
+    background: #f8f9fa;
+}
+
+.schedule-table th {
+    padding: 12px;
+    text-align: center;
+    font-weight: 600;
+    border: 1px solid #dee2e6;
+    color: #333;
+}
+
+.schedule-table td {
+    padding: 10px;
+    text-align: center;
+    border: 1px solid #dee2e6;
+    min-height: 50px;
+}
+
+.time-cell {
+    background: #f8f9fa;
+    font-weight: 500;
+    color: #555;
+    white-space: nowrap;
+}
+
+.class-cell {
+    background: white;
+    cursor: pointer;
+    transition: all 0.3s;
+    color: #333;
+}
+
+.class-cell:hover {
+    background: #667eea;
+    color: white;
+    transform: scale(1.02);
+    box-shadow: 0 2px 8px rgba(102, 126, 234, 0.3);
+}
+
+.empty-cell {
+    background: #fafafa;
+}
+
+/* Responsive para tabla */
+@media (max-width: 768px) {
+    .schedule-table {
+        font-size: 12px;
+    }
+    
+    .schedule-table th,
+    .schedule-table td {
+        padding: 8px 4px;
+    }
+}
+
+/* ============================================
+   ESTILOS ADICIONALES PARA DOCENTE
+   ============================================ */
+
+/* Mejora para las celdas con texto pequeño (horario docente) */
+.class-cell small {
+    display: block;
+    margin-top: 4px;
+    opacity: 0.8;
+    font-size: 11px;
+    line-height: 1.3;
+}
+
+.class-cell strong {
+    display: block;
+    margin-bottom: 2px;
+}
+
+/* Ajustar padding de celdas para más contenido */
+.schedule-table td.class-cell {
+    padding: 12px 8px;
+    vertical-align: middle;
+}
+
+/* Sección de botones de horario (solo docente) */
+.schedule-actions-section {
+    background: #f8f9fa;
+    padding: 25px;
+    border-radius: 10px;
+    margin-top: 25px;
+    text-align: center;
+    max-width: 1400px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.schedule-actions-section h2 {
+    font-size: 18px;
+    color: #333;
+    margin-bottom: 20px;
+}
+
+.schedule-actions-container {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.schedule-action-btn {
+    padding: 12px 30px;
+    border: none;
+    border-radius: 6px;
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s;
+    background: #9e9e9e;
+    color: white;
+}
+
+.schedule-action-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.btn-reject {
+    background: #9e9e9e;
+}
+
+.btn-reject:hover {
+    background: #757575;
+}
+
+/* ============================================
+   ESTILO ADICIONALES PARA CREAR HORARIO
+   ============================================ */
+.form-right {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 150px;
+}
+
+/* ============================================
+   ESTILOS PARA GENERAR REPORTES
+   ============================================ */
+
+.report-section {
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.report-section h2 {
+    font-size: 22px;
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 30px;
+    text-align: left;
+}
+
+.report-form {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.filter-section,
+.format-section {
+    margin-top: 10px;
+}
+
+.filter-section h3,
+.format-section h3 {
+    font-size: 16px;
+    color: #666;
+    margin-bottom: 15px;
+    font-weight: 500;
+}
+
+.form-input {
+    width: 100%;
+    padding: 10px 15px;
+    border: 2px solid #d0d0d0;
+    border-radius: 6px;
+    font-size: 14px;
+    background: white;
+    transition: all 0.3s;
+}
+
+.form-input:focus {
+    outline: none;
+    border-color: #667eea;
+}
+
+.radio-group {
+    display: flex;
+    gap: 30px;
+}
+
+.radio-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    font-size: 15px;
+    color: #333;
+}
+
+.radio-label input[type="radio"] {
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+}
+
+.radio-label span {
+    user-select: none;
+}
+
+.button-group {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+.btn-primary,
+.btn-secondary {
+    padding: 12px 40px;
+    border: none;
+    border-radius: 25px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.btn-primary {
+    background: white;
+    color: #333;
+    border: 2px solid #d0d0d0;
+}
+
+.btn-primary:hover {
+    background: #f5f5f5;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.btn-secondary {
+    background: white;
+    color: #333;
+    border: 2px solid #d0d0d0;
+}
+
+.btn-secondary:hover {
+    background: #f5f5f5;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* ============================================
+   ESTILOS PARA INFORMACIÓN DE MATERIA
+   ============================================ */
+
+.subject-info-section {
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.subject-title {
+    font-size: 18px;
+    color: #333;
+    margin-bottom: 25px;
+    padding-bottom: 15px;
+    border-bottom: 2px solid #e0e0e0;
+    font-weight: 600;
+}
+
+.info-card {
+    background: #f8f9fa;
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 25px;
+}
+
+.info-row {
+    display: flex;
+    align-items: center;
+    padding: 12px 0;
+    border-bottom: 1px solid #e0e0e0;
+    gap: 15px;
+}
+
+.info-row:last-child {
+    border-bottom: none;
+}
+
+.info-label {
+    font-weight: 600;
+    color: #333;
+    min-width: 100px;
+}
+
+.info-value {
+    flex: 1;
+    color: #555;
+    font-size: 14px;
+}
+
+.btn-calendar {
+    padding: 8px 20px;
+    background: #d0d0d0;
+    color: #333;
+    border: none;
+    border-radius: 5px;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.3s;
+    white-space: nowrap;
+}
+
+.btn-calendar:hover {
+    background: #b8b8b8;
+    transform: translateY(-2px);
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
+}
+
+.professor-section {
+    background: #f8f9fa;
+    padding: 20px;
+    border-radius: 8px;
+}
+
+.professor-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.professor-header h3 {
+    font-size: 16px;
+    color: #333;
+    font-weight: 600;
+}
+
+.total-badge {
+    background: white;
+    padding: 8px 15px;
+    border-radius: 5px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #333;
+    text-align: center;
+    line-height: 1.3;
+}
+
+.professor-card {
+    background: white;
+    padding: 15px;
+    border-radius: 8px;
+}
+
+.professor-name {
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 8px;
+    font-size: 14px;
+}
+
+.professor-contacts {
+    font-size: 13px;
+    color: #667eea;
+}
+
+.contact-link {
+    color: #667eea;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.contact-link:hover {
+    color: #764ba2;
+    text-decoration: underline;
+}
+
+.separator {
+    margin: 0 5px;
+    color: #333;
+}
+
+/* ============================================
+   ESTILOS PARA INFORMAR PROBLEMA
+   ============================================ */
+
+.problema-textarea {
+    width: 100%;
+    min-height: 200px;
+    padding: 15px;
+    border: 2px solid #d0d0d0;
+    border-radius: 6px;
+    font-size: 14px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    resize: vertical;
+    background: white;
+    transition: all 0.3s;
+}
+
+.problema-textarea:focus {
+    outline: none;
+    border-color: #667eea;
+}
+
+.btn-enviar {
+    padding: 12px 40px;
+    border: none;
+    border-radius: 25px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+    background: #d0d0d0;
+    color: #333;
+}
+
+.btn-enviar:hover {
+    background: #b8b8b8;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* ============================================
+   ESTILOS PARA CONFIRMACIÓN DE HORARIO
+   ============================================ */
+
+.confirmation-section {
+    background: white;
+    padding: 40px;
+    border-radius: 10px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+    max-width: 700px;
+    margin: 50px auto;
+}
+
+.confirmation-card {
+    text-align: center;
+    padding: 30px 20px;
+}
+
+.confirmation-text {
+    font-size: 16px;
+    color: #333;
+    line-height: 1.6;
+    margin-bottom: 40px;
+}
+
+.confirmation-buttons {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+}
+
+.btn-confirm,
+.btn-cancel {
+    padding: 12px 50px;
+    background: #d0d0d0;
+    color: #333;
+    border: none;
+    border-radius: 25px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+    min-width: 120px;
+}
+
+.btn-confirm:hover,
+.btn-cancel:hover {
+    background: #b8b8b8;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}

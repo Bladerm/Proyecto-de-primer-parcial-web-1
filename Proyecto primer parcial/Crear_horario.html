@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crear Nuevos Horarios - ULEAM</title>
+    <link rel="stylesheet" href="Estilointerfaz.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <button class="menu-btn" onclick="toggleMenu()">☰</button>
+        <div class="logo">
+            <img src="Imagenes/LOGO-ULEAM.png">
+        </div>
+        <div class="header-icons">
+            <button class="icon-btn" onclick="alert('Notificaciones')">🔔</button>
+            <button class="icon-btn profile-btn" onclick="toggleProfileMenu()">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24">
+                    <path fill="currentColor" d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+                </svg>
+            </button>
+        </div>
+        
+        <!-- Menú desplegable de perfil -->
+        <div class="profile-menu" id="profileMenu">
+            <div class="profile-info">
+                <strong id="userEmail"></strong>
+                <span>Administrador</span>
+            </div>
+            <hr>
+            <button onclick="logout()">Cerrar Sesión</button>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Formulario donde el admin ingresa los datos del horario -->
+        <section class="create-schedule-section">
+            <h2>Crear nuevos horarios</h2>
+            
+            <div class="form-container">
+                <div class="form-row">
+                    <label>Seleccione al docente:</label>
+                    <select id="docente" class="form-select">
+                        <option value="">-- Seleccione --</option>
+                       <!-- Opciones de docentes -->
+                        <option value="garcia">Prof. García</option>
+                        <option value="martinez">Prof. Martínez</option>
+                        <option value="lopez">Prof. López</option>
+                        <option value="rodriguez">Prof. Rodríguez</option>
+                        <option value="santos">Prof. Santos</option>
+                    </select>
+                    
+                   
+                </div>
+
+                <div class="form-row">
+                    <label>Seleccione las materia:</label>
+                    <select id="materia" class="form-select">
+                        <option value="">-- Seleccione --</option>
+                        <!-- Esta parte agregas las materias -->
+                        <option value="gestion">Gestion de proyecto</option>
+                        <option value="redes">REDES DE COMPUTADORA</option>
+                        <option value="mineria">MINERIA DE DATO</option>
+                        <option value="ingenieria">Ingenieria de software</option>
+                        <option value="aplicacion">Aplicacion web 1</option>
+                        <option value="algebra">Algebra</option>
+                        <option value="fisica">Fisica</option>
+                        <option value="poo">POO</option>
+                        <option value="base">Base de dato</option>
+                    </select>
+                    
+                    
+                </div>
+
+                <div class="form-row">
+                    <label>Seleccione la especialidad:</label>
+                    <select id="especialidad" class="form-select">
+                        <option value="">-- Seleccione --</option>
+                        <!-- esta parte agrega las especialidades -->
+                        <option value="ti">Tecnología de la Información</option>
+                        <option value="software">Ingeniería de Software</option>
+                    </select>
+                    
+                    
+                    
+                </div>
+
+                <div class="form-row">
+                    <label>Seleccione el paralelo:</label>
+                    <select id="paralelo" class="form-select">
+                        <option value="">-- Seleccione --</option>
+                        <!-- Aquí se agrega los paralelos -->
+                        <option value="A">A</option>
+                        <option value="B">B</option>
+                        <option value="C">C</option>
+                    </select>
+                </div>
+
+                <div class="form-row">
+                    <label>Seleccione los cursos:</label>
+                    <select id="curso" class="form-select">
+                        <option value="">-- Seleccione --</option>
+                        <!-- los curso disponibles -->
+                        <option value="1">101</option>
+                        <option value="2">102</option>
+                        <option value="3">103</option>
+                        <option value="4">104</option>
+                        <option value="5">201</option>
+                        <option value="6">202</option>
+                        <option value="7">203</option>
+                        <option value="8">204</option>
+                    </select>
+                </div>
+
+                <div class="form-row">
+                    <label>Seleccione el semestre:</label>
+                    <select id="semestre" class="form-select">
+                        <option value="">-- Seleccione --</option>
+                        <!-- Seleccion de los semestre -->
+                        <option value="2025-2">Primer semestre</option>
+                        <option value="2025-2">Segundo semestre</option>
+                        <option value="2026-2">Tercer semestre</option>
+                        <option value="2026-2">Cuarto semestre</option>
+                        <option value="2026-2">Quinto semestre</option>
+                        <option value="2026-2">Sexto semestre</option>
+                        <option value="2026-2">Septimo semestre</option>
+                        <option value="2026-2">Octavo semestre</option>
+                    </select>
+                </div>
+
+                <div class="form-row">
+                    <label>Seleccione la hora:</label>
+                    <select id="hora" class="form-select">
+                        <option value="">-- Seleccione --</option>
+                        <!-- Agregas los horariarios -->
+                        <option value="08:00-09:00">08:00 - 09:00</option>
+                        <option value="09:00-10:00">09:00 - 10:00</option>
+                        <option value="10:00-11:00">10:00 - 11:00</option>
+                        <option value="11:00-12:00">11:00 - 12:00</option>
+                        <option value="13:00-14:00">13:00 - 14:00</option>
+                        <option value="14:00-15:00">14:00 - 15:00</option>
+                        <option value="15:00-16:00">15:00 - 16:00</option>
+                        <option value="16:00-17:00">16:00 - 17:00</option>
+                        <option value="17:00-18:00">17:00 - 18:00</option>
+                        <option value="18:00-19:00">18:00 - 19:00</option>
+                        <option value="19:00-20:00">19:00 - 20:00</option>
+                    </select>
+                </div>
+
+                <div class="form-row">
+                    <label>Seleccione el dia:</label>
+                    <select id="dia" class="form-select">
+                        <option value="">-- Seleccione --</option>
+                        <!-- se agregan los dias -->
+                        <option value="lunes">LUNES</option>
+                        <option value="martes">MARTES</option>
+                        <option value="miercoles">MIERCOLES</option>
+                        <option value="jueves">JUEVES</option>
+                        <option value="viernes">VIERNES</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-right">
+                <!-- Boton que guarda todos los cambios y regresa a la interfaz del administradaor -->
+                <button class="btn-action" onclick="guardarYVolver()">GUARDAR</button>
+                <!-- Boton que elimina una parte de la seccion que uno elija -->
+                <button class="btn-action btn-delete" onclick="eliminarSeleccion()">ELIMINAR</button>
+                <!-- Boton de ingresar al horario, ingresa la materia y demas infromacion a una parte del horario -->
+                <button class="btn-action btn-add" onclick="ingresarHorario()">INGRESAR</button>
+            </div>
+        </section>
+
+        <!-- Tabla de Horario -->
+        <section class="calendar-section">
+            <div class="calendar-container">
+                <table class="schedule-table">
+                    <!-- Encabezado de la tabla  -->
+                    <thead>
+                        <tr>
+                            <th>HORA</th>
+                            <th>LUNES</th>
+                            <th>MARTES</th>
+                            <th>MIERCOLES</th>
+                            <th>JUEVES</th>
+                            <th>VIERNES</th>
+                        </tr>
+                    </thead>
+                    <!-- Cada uno de las celdas tiene atributos data- para poder identificar cada cosas -->
+                    <tbody id="scheduleBody">
+                        <tr>
+                            <td class="time-cell">08:00 - 09:00</td>
+                            <!-- data-dia: identifica el día de la semana -->
+                            <!-- data-hora: identifica la franja horaria -->
+                            <!-- Estos atributos permiten seleccionar la celda con JavaScript -->   
+                            <td class="empty-cell" data-dia="lunes" data-hora="08:00-09:00"></td>
+                            <td class="empty-cell" data-dia="martes" data-hora="08:00-09:00"></td>
+                            <td class="empty-cell" data-dia="miercoles" data-hora="08:00-09:00"></td>
+                            <td class="empty-cell" data-dia="jueves" data-hora="08:00-09:00"></td>
+                            <td class="empty-cell" data-dia="viernes" data-hora="08:00-09:00"></td>
+                        </tr>
+                        <tr>
+                            <td class="time-cell">09:00 - 10:00</td>
+                            <td class="empty-cell" data-dia="lunes" data-hora="09:00-10:00"></td>
+                            <td class="empty-cell" data-dia="martes" data-hora="09:00-10:00"></td>
+                            <td class="empty-cell" data-dia="miercoles" data-hora="09:00-10:00"></td>
+                            <td class="empty-cell" data-dia="jueves" data-hora="09:00-10:00"></td>
+                            <td class="empty-cell" data-dia="viernes" data-hora="09:00-10:00"></td>
+                        </tr>
+                        <tr>
+                            <td class="time-cell">10:00 - 11:00</td>
+                            <td class="empty-cell" data-dia="lunes" data-hora="10:00-11:00"></td>
+                            <td class="empty-cell" data-dia="martes" data-hora="10:00-11:00"></td>
+                            <td class="empty-cell" data-dia="miercoles" data-hora="10:00-11:00"></td>
+                            <td class="empty-cell" data-dia="jueves" data-hora="10:00-11:00"></td>
+                            <td class="empty-cell" data-dia="viernes" data-hora="10:00-11:00"></td>
+                        </tr>
+                        <tr>
+                            <td class="time-cell">11:00 - 12:00</td>
+                            <td class="empty-cell" data-dia="lunes" data-hora="11:00-12:00"></td>
+                            <td class="empty-cell" data-dia="martes" data-hora="11:00-12:00"></td>
+                            <td class="empty-cell" data-dia="miercoles" data-hora="11:00-12:00"></td>
+                            <td class="empty-cell" data-dia="jueves" data-hora="11:00-12:00"></td>
+                            <td class="empty-cell" data-dia="viernes" data-hora="11:00-12:00"></td>
+                        </tr>
+                        <tr>
+                            <td class="time-cell">13:00 - 14:00</td>
+                            <td class="empty-cell" data-dia="lunes" data-hora="13:00-14:00"></td>
+                            <td class="empty-cell" data-dia="martes" data-hora="13:00-14:00"></td>
+                            <td class="empty-cell" data-dia="miercoles" data-hora="13:00-14:00"></td>
+                            <td class="empty-cell" data-dia="jueves" data-hora="13:00-14:00"></td>
+                            <td class="empty-cell" data-dia="viernes" data-hora="13:00-14:00"></td>
+                        </tr>
+                        <tr>
+                            <td class="time-cell">14:00 - 15:00</td>
+                            <td class="empty-cell" data-dia="lunes" data-hora="14:00-15:00"></td>
+                            <td class="empty-cell" data-dia="martes" data-hora="14:00-15:00"></td>
+                            <td class="empty-cell" data-dia="miercoles" data-hora="14:00-15:00"></td>
+                            <td class="empty-cell" data-dia="jueves" data-hora="14:00-15:00"></td>
+                            <td class="empty-cell" data-dia="viernes" data-hora="14:00-15:00"></td>
+                        </tr>
+                        <tr>
+                            <td class="time-cell">15:00 - 16:00</td>
+                            <td class="empty-cell" data-dia="lunes" data-hora="15:00-16:00"></td>
+                            <td class="empty-cell" data-dia="martes" data-hora="15:00-16:00"></td>
+                            <td class="empty-cell" data-dia="miercoles" data-hora="15:00-16:00"></td>
+                            <td class="empty-cell" data-dia="jueves" data-hora="15:00-16:00"></td>
+                            <td class="empty-cell" data-dia="viernes" data-hora="15:00-16:00"></td>
+                        </tr>
+                        <tr>
+                            <td class="time-cell">16:00 - 17:00</td>
+                            <td class="empty-cell" data-dia="lunes" data-hora="16:00-17:00"></td>
+                            <td class="empty-cell" data-dia="martes" data-hora="16:00-17:00"></td>
+                            <td class="empty-cell" data-dia="miercoles" data-hora="16:00-17:00"></td>
+                            <td class="empty-cell" data-dia="jueves" data-hora="16:00-17:00"></td>
+                            <td class="empty-cell" data-dia="viernes" data-hora="16:00-17:00"></td>
+                        </tr>
+                        <tr>
+                            <td class="time-cell">17:00 - 18:00</td>
+                            <td class="empty-cell" data-dia="lunes" data-hora="17:00-18:00"></td>
+                            <td class="empty-cell" data-dia="martes" data-hora="17:00-18:00"></td>
+                            <td class="empty-cell" data-dia="miercoles" data-hora="17:00-18:00"></td>
+                            <td class="empty-cell" data-dia="jueves" data-hora="17:00-18:00"></td>
+                            <td class="empty-cell" data-dia="viernes" data-hora="17:00-18:00"></td>
+                        </tr>
+                        <tr>
+                            <td class="time-cell">18:00 - 19:00</td>
+                            <td class="empty-cell" data-dia="lunes" data-hora="18:00-19:00"></td>
+                            <td class="empty-cell" data-dia="martes" data-hora="18:00-19:00"></td>
+                            <td class="empty-cell" data-dia="miercoles" data-hora="18:00-19:00"></td>
+                            <td class="empty-cell" data-dia="jueves" data-hora="18:00-19:00"></td>
+                            <td class="empty-cell" data-dia="viernes" data-hora="18:00-19:00"></td>
+                        </tr>
+                        <tr>
+                            <td class="time-cell">19:00 - 20:00</td>
+                            <td class="empty-cell" data-dia="lunes" data-hora="19:00-20:00"></td>
+                            <td class="empty-cell" data-dia="martes" data-hora="19:00-20:00"></td>
+                            <td class="empty-cell" data-dia="miercoles" data-hora="19:00-20:00"></td>
+                            <td class="empty-cell" data-dia="jueves" data-hora="19:00-20:00"></td>
+                            <td class="empty-cell" data-dia="viernes" data-hora="19:00-20:00"></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        // Se ejecuta al cargar la página
+        // Verifica que solo administradores puedan acceder
+        window.onload = function() {
+            const usuarioActual = JSON.parse(localStorage.getItem('usuarioActual'));
+            
+            if (!usuarioActual || usuarioActual.tipo !== 'admin') {
+                window.location.href = 'login.html';
+            } else {
+                // Mostrar email del admin en el menú
+                document.getElementById('userEmail').textContent = usuarioActual.email;
+            }
+        };
+
+        // FUNCIÓN PARA CERRAR SESIÓN
+        function logout() {
+            // Elimina los datos de la sesion y lo redirige al login
+            localStorage.removeItem('usuarioActual');
+            window.location.href = 'login.html';
+        }
+
+        function toggleProfileMenu() {
+            const profileMenu = document.getElementById('profileMenu');
+            profileMenu.classList.toggle('active');
+        }
+
+        // Esta parte cierra el menu al hacer click
+        document.addEventListener('click', function(event) {
+            const profileBtn = document.querySelector('.profile-btn');
+            const profileMenu = document.getElementById('profileMenu');
+            
+            if (!profileBtn.contains(event.target) && !profileMenu.contains(event.target)) {
+                profileMenu.classList.remove('active');
+            }
+        });
+
+        // Funciones para los botones
+        // Saldra mensaje que diga cambios guardados y lo redirige a la interfaz del administrador
+        function guardarYVolver() {
+            alert('Cambios guardados');
+            window.location.href = 'Interfazadmin.html';
+        }
+
+        // Elima la infromacion que fue seleccionada 
+        function eliminarSeleccion() {
+            alert('Información eliminada');
+        }
+
+        // Función más importante: toma los datos del formulario y los coloca en la celda correspondiente de la tabla 
+        // .selectedOptions[0].text obtiene el TEXTO visible de la opción seleccionada
+        // .value obtiene el VALOR de la opción seleccionada
+        function ingresarHorario() {
+            const docente = document.getElementById('docente').selectedOptions[0].text;
+            const materia = document.getElementById('materia').selectedOptions[0].text;
+            const especialidad = document.getElementById('especialidad').selectedOptions[0].text;
+            const curso = document.getElementById('curso').selectedOptions[0].text;
+            const paralelo = document.getElementById('paralelo').value;
+            const semestre = document.getElementById('semestre').selectedOptions[0].text;
+            const hora = document.getElementById('hora').value;
+            const dia = document.getElementById('dia').value;
+
+            // Verifica si se seleccionaron los datos importante 
+            if (!materia || materia === '-- Seleccione --' || !hora || !dia) {
+                alert('Por favor complete al menos: Materia, Hora y Día');
+                return;
+            }
+
+            // Buscar la celda correspondiente
+            // querySelector busca UNA celda que tenga:
+            // El atributo data-dia igual al día seleccionado
+            // El atributo data-hora igual a la hora seleccionada
+            const celda = document.querySelector(`td[data-dia="${dia}"][data-hora="${hora}"]`);
+            
+            // Si se encontró la celda
+            // Cambiar la clase de la celda de 'empty-cell' a 'class-cell'
+            // Esto cambia su apariencia visual
+            if (celda) {
+                // Al momento de agregar una clase, la celda se marca como "class-cell" y muestra los datos.
+                celda.className = 'class-cell';
+                // Insertar el HTML con toda la información de la clase
+                // Se utiliza el <small> para texto más pequeño
+                // <br> para poder hacer los saltos de línea
+                celda.innerHTML = `
+                    <small>
+                        ${docente}<br>
+                        ${materia}<br>
+                        ${especialidad}<br>
+                        ${semestre} "${paralelo}"<br>
+                        ${curso} <br>
+                    </small
+                `;
+                celda.onclick = function() {
+                    // Al hacer click sobre ella mostrara si quieres eliminarla
+                    // Si se confirma entonces cambia a "empty-cell" haciendo que el contenido se borre y elimina el evento 
+                    if (confirm('¿Desea eliminar esta clase del horario?')) {
+                        celda.className = 'empty-cell';
+                        celda.innerHTML = '';
+                        celda.onclick = null;
+                    }
+                };
+                alert('Horario ingresado exitosamente');
+            }
+
+            const aula = document.getElementById('aula').value;
+
+        }
+    </script>
+</body>
+</html>

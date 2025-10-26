@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Actualizar Horario - ULEAM</title>
+    <link rel="stylesheet" href="Estilointerfaz.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <button class="menu-btn" onclick="toggleMenu()">☰</button>
+        <div class="logo">
+            <img src="Imagenes/LOGO-ULEAM.png" alt="ULEAM Logo">
+        </div>
+        <div class="header-icons">
+            <button class="icon-btn" onclick="alert('Notificaciones')">🔔</button>
+            <button class="icon-btn profile-btn" onclick="toggleProfileMenu()">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24">
+                    <path fill="currentColor" d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+                </svg>
+            </button>
+        </div>
+        
+        <!-- Menú desplegable de perfil -->
+        <div class="profile-menu" id="profileMenu">
+            <div class="profile-info">
+                <strong id="userEmail"></strong>
+                <span>Docente</span>
+            </div>
+            <hr>
+            <button onclick="logout()">Cerrar Sesión</button>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <section class="report-section">
+            <h2>Actualiazar horario</h2>
+            
+            <!-- Este es el primer paso para seleccionar la materia a actualizar -->
+            <div class="report-form">
+                <!-- Seleccionar materia -->
+                <div class="filter-section">
+                    <h3>Seleccione la materia que sea actualizar:</h3>
+                    <select class="form-input" id="materiaSelect">
+                        <option value="">-- Seleccione una materia --</option>
+                        <option value="Gestion de proyecto">Gestion de proyecto</option>
+                        <option value="REDES DE COMPUTADORA">Redes de computadora</option>
+                        <option value="MINERIA DE DATO">Mineria de dato</option>
+                        <option value="Algebra">Algebra</option>
+                        <option value="Fisica">Fisica</option>
+                        <option value="POO">POO</option>
+                        <option value="Base de dato">Base de dato</option>
+                    </select>
+                </div>
+
+                <!-- Seleccionar paralelo -->
+                <div class="filter-section">
+                    <h3>Seleccione el paralelo:</h3>
+                    <select class="form-input" id="paraleloSelect">
+                        <option value="">-- Seleccione un paralelo --</option>
+                        <option value="A">A</option>
+                        <option value="B">B</option>
+                    </select>
+                </div>
+
+                <!-- Nuevo horario propuesto -->
+                <div class="filter-section">
+                    <h3 style="margin-top: 20px;">Nuevo horario propuesto</h3>
+                    <!-- Separador visual para indicar el inicio de la propuesta -->
+                </div>
+
+                <!-- Seleccionar día -->
+                <div class="filter-section">
+                    <h3>Seleccione el dia:</h3>
+                    <select class="form-input" id="diaSelect">
+                        <option value="">-- Seleccione un día --</option>
+                        <option value="Lunes">Lunes</option>
+                        <option value="Martes">Martes</option>
+                        <option value="Miércoles">Miércoles</option>
+                        <option value="Jueves">Jueves</option>
+                        <option value="Viernes">Viernes</option>
+                    </select>
+                </div>
+
+                <!-- Seleccionar hora -->
+                <div class="filter-section">
+                    <h3>Seleccione la hora:</h3>
+                    <select class="form-input" id="horaSelect">
+                        <option value="">-- Seleccione una hora --</option>
+                        <option value="08:00 - 09:00">08:00 - 09:00</option>
+                        <option value="09:00 - 10:00">09:00 - 10:00</option>
+                        <option value="10:00 - 11:00">10:00 - 11:00</option>
+                        <option value="11:00 - 12:00">11:00 - 12:00</option>
+                        <option value="12:00 - 13:00">12:00 - 13:00</option>
+                        <option value="13:00 - 14:00">13:00 - 14:00</option>
+                        <option value="14:00 - 15:00">14:00 - 15:00</option>
+                        <option value="15:00 - 16:00">15:00 - 16:00</option>
+                        <option value="16:00 - 17:00">16:00 - 17:00</option>
+                        <option value="17:00 - 18:00">17:00 - 18:00</option>
+                        <option value="18:00 - 19:00">18:00 - 19:00</option>
+                    </select>
+                </div>
+
+                <!-- Seleccionar aula (opcional) -->
+                <div class="filter-section">
+                    <h3>Seleccione el aula (opcional):</h3>
+                    <select class="form-input" id="aulaSelect">
+                        <option value="">-- Seleccione un aula --</option>
+                        <option value="Aula 101">Aula 101</option>
+                        <option value="Aula 102">Aula 102</option>
+                        <option value="Aula 103">Aula 103</option>
+                        <option value="Aula 201">Aula 201</option>
+                        <option value="Aula 203">Aula 203</option>
+                        <option value="Aula 208">Aula 208</option>
+                        <option value="Aula 301">Aula 301</option>
+                        <option value="Aula 305">Aula 305</option>
+                        <option value="Aula 308">Aula 308</option>
+                    </select>
+                </div>
+
+                <!-- Motivo del cambio -->
+                <div class="filter-section">
+                    <h3>Escriba el motivo del cambio</h3>
+                    <!-- Campo para textear el motivo de la actualizacion de horario -->
+                    <textarea 
+                        class="problema-textarea" 
+                        id="motivoCambio" 
+                        placeholder="Describa el motivo por el cual solicita el cambio de horario..."
+                    ></textarea>
+                </div>
+
+                <!-- Botones  de cancelar y enviar solicitud-->
+                <div class="button-group">
+                    <button class="btn-secondary" onclick="cancelar()">Cancelar</button>
+                    <button class="btn-primary" onclick="enviarSolicitud()">Enviar solicitud</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        // Verificar si el usuario está logueado
+        window.onload = function() {
+            const usuarioActual = JSON.parse(localStorage.getItem('usuarioActual'));
+            
+            if (!usuarioActual || usuarioActual.tipo !== 'docente') {
+                window.location.href = 'login.html';
+            } else {
+                document.getElementById('userEmail').textContent = usuarioActual.email;
+            }
+        };
+
+        // Cerrar sesion
+        function logout() {
+            localStorage.removeItem('usuarioActual');
+            window.location.href = 'login.html';
+        }
+
+        //Alternar menu
+        function toggleProfileMenu() {
+            const profileMenu = document.getElementById('profileMenu');
+            profileMenu.classList.toggle('active');
+        }
+
+        // Cerrar menu al hacer click
+        document.addEventListener('click', function(event) {
+            const profileBtn = document.querySelector('.profile-btn');
+            const profileMenu = document.getElementById('profileMenu');
+            
+            if (!profileBtn.contains(event.target) && !profileMenu.contains(event.target)) {
+                profileMenu.classList.remove('active');
+            }
+        });
+
+        // Enviar solicitud
+        function enviarSolicitud() {
+            // Capturar todos los valores del formulario
+            const materia = document.getElementById('materiaSelect').value;
+            const paralelo = document.getElementById('paraleloSelect').value;
+            const dia = document.getElementById('diaSelect').value;
+            const hora = document.getElementById('horaSelect').value;
+            const motivo = document.getElementById('motivoCambio').value.trim();
+
+            // Validar que se hayan llenado los campos obligatorios
+            if (!materia || !paralelo || !dia || !hora || !motivo) {
+                alert('Por favor, complete todos los campos obligatorios');
+                return;
+            }
+
+            // Mostrar mensaje de éxito
+            alert('Solicitud de actualizacion enviada');
+            
+            // Regresar a la interfaz del docente
+            window.location.href = 'Interfazdocent.html';
+        }
+
+        function cancelar() {
+            // Regresar a la interfaz del docente sin mensaje
+            window.location.href = 'Interfazdocent.html';
+        }
+    </script>
+</body>
+</html>

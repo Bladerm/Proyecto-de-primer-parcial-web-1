@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Información de Materia - ULEAM</title>
+    <link rel="stylesheet" href="Estilointerfaz.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <button class="menu-btn" onclick="toggleMenu()">☰</button>
+        <div class="logo">
+            <img src="Imagenes/LOGO-ULEAM.png" alt="ULEAM Logo">
+        </div>
+        <div class="header-icons">
+            <button class="icon-btn" onclick="alert('Notificaciones')">🔔</button>
+            <button class="icon-btn profile-btn" onclick="toggleProfileMenu()">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24">
+                    <path fill="currentColor" d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+                </svg>
+            </button>
+        </div>
+        
+        <!-- Menú desplegable de perfil -->
+        <div class="profile-menu" id="profileMenu">
+            <div class="profile-info">
+                <strong id="userEmail"></strong>
+                <span>Estudiante</span>
+            </div>
+            <hr>
+            <button onclick="logout()">Cerrar Sesión</button>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Información de la Materia -->
+        <section class="subject-info-section">
+         <!-- El contenido se carga dinámicamente -->
+        </section>
+    </main>
+
+    <script>
+    // Objeto que contiene toda la información de las materias disponibles
+    // Los datos se almacenan en memoria (no en localStorage)
+    const materiasData = {
+        'Gestion de proyecto': {
+            nombre: 'Gestion de proyecto de la tecnologia de la informacion',
+            aulas: 'INF-A-Aula 308 - INF-B-Aula de Prácticas 204',
+            horario: 'LUN07:00-08:00LUN08:00-09:00MAR11:00-12:00MAR12:00-13:00',
+            alumnos: '40 estudiantes',
+            semestre: 'Quinto semestre',
+            paralelo: 'A',
+            profesores: [
+                {
+                    nombre: 'SANDRA JACKELINE SOLEDISPA PEREIRA',
+                    emails: ['sandra.soledispa@uleam.edu.ec', 'soledispasandra@gmail.com']
+                }
+            ]
+        },
+        'Redes de computadora': {
+            nombre: 'Redes de computadora',
+            aulas: 'INF-A-Aula 305 - INF-B-Lab de Redes 201',
+            horario: 'MAR08:00-09:00MAR09:00-10:00MAR10:00-11:00MIE10:00-11:00MIE11:00-12:00',
+            alumnos: '38 estudiantes',
+            semestre: 'Quinto semestre',
+            paralelo: 'A',
+            profesores: [
+                {
+                    nombre: 'CARLOS ALBERTO MENDOZA VERA',
+                    emails: ['carlos.mendoza@uleam.edu.ec', 'cmendoza@gmail.com']
+                }
+            ]
+        },
+        'Mineria de dato': {
+            nombre: 'Mineria de dato',
+            aulas: 'INF-A-Aula 310 - INF-B-Lab de Datos 301',
+            horario: 'MIE08:00-09:00MIE09:00-10:00VIE08:00-09:00VIE09:00-10:00VIE10:00-11:00',
+            alumnos: '42 estudiantes',
+            semestre: 'Quinto semestre',
+            paralelo: 'A',
+            profesores: [
+                {
+                    nombre: 'MARÍA FERNANDA LOOR CASTRO',
+                    emails: ['maria.loor@uleam.edu.ec', 'mfloor@gmail.com']
+                }
+            ]
+        },
+        'Ingenieria de software': {
+            nombre: 'Ingenieria de software',
+            aulas: 'INF-A-Aula 307 - INF-B-Aula 205',
+            horario: 'LUN14:00-15:00LUN15:00-16:00JUE09:00-10:00JUE10:00-11:00',
+            alumnos: '35 estudiantes',
+            semestre: 'Quinto semestre',
+            paralelo: 'A',
+            profesores: [
+                {
+                    nombre: 'ROBERTO JAVIER PINARGOTE MOREIRA',
+                    emails: ['roberto.pinargote@uleam.edu.ec', 'rpinargote@gmail.com']
+                }
+            ]
+        },
+        'Aplicacion web 1': {
+            nombre: 'Aplicacion web 1',
+            aulas: 'INF-A-Lab 401 - INF-B-Lab 402',
+            horario: 'LUN10:00-11:00LUN11:00-12:00JUE11:00-12:00JUE12:00-13:00VIE11:00-12:00VIE12:00-13:00',
+            alumnos: '40 estudiantes',
+            semestre: 'Quinto semestre',
+            paralelo: 'A',
+            profesores: [
+                {
+                    nombre: 'ANA LUCÍA ZAMBRANO INTRIAGO',
+                    emails: ['ana.zambrano@uleam.edu.ec', 'azambrano@gmail.com']
+                }
+            ]
+        }
+    };
+
+    // Cargar información de la materia al iniciar
+    // Se ejecuta cuando la página termina de cargar completamente
+    window.onload = function() {
+        // Recuperar los datos del usuario actual desde localStorage
+        const usuarioActual = JSON.parse(localStorage.getItem('usuarioActual'));
+        
+        if (!usuarioActual || usuarioActual.tipo !== 'estudiante') {
+            window.location.href = 'login.html';
+        } else {
+            document.getElementById('userEmail').textContent = usuarioActual.email;
+        }
+
+        // Obtener la materia guardada
+        const materiaActual = JSON.parse(localStorage.getItem('materiaActual'));
+        
+        // Verificar si existe una materia guardada y si está en la base de datos
+        if (materiaActual && materiasData[materiaActual.nombre]) {
+            cargarInfoMateria(materiaActual.nombre);
+        } else {
+            // Si no hay materia, mostrar mensaje
+            document.querySelector('.subject-info-section').innerHTML = `
+                <h2 class="subject-title">No se encontró información de la materia</h2>
+                <button class="btn-calendar" onclick="volverCalendario()">Volver al calendario</button>
+            `;
+        }
+    };
+
+    // Verificar si existe una materia guardada y si está en la base de datos
+    function cargarInfoMateria(nombreMateria) {
+        const materia = materiasData[nombreMateria];
+        
+        // Si no existe la materia, salir de la función
+        if (!materia) return;
+
+        // Construccion de HTML de profesores
+        // Usar map para iterar sobre cada profesor y generar su tarjeta
+        let profesoresHTML = materia.profesores.map(prof => `
+            <div class="professor-card">
+                <p class="professor-name">${prof.nombre}</p>
+                <div class="professor-contacts">
+                    ${prof.emails.map((email, index) => `
+                        <a href="mailto:${email}" class="contact-link">${email}</a>
+                        ${index < prof.emails.length - 1 ? '<span class="separator">;</span>' : ''}
+                    `).join('')}
+                </div>
+            </div>
+        `).join('');
+
+        // Actualizar el contenido de la página
+        document.querySelector('.subject-info-section').innerHTML = `
+
+            
+            <h2 class="subject-title">${materia.nombre}</h2>  <!-- muestra el nombre completo de la materia -->
+            
+            <div class="info-card">
+                <div class="info-row">
+                    <span class="info-label">Aulas:</span>
+                    <span class="info-value">${materia.aulas}</span>
+                </div>
+
+                <div class="info-row">
+                    <span class="info-label">Horario:</span>
+                    <span class="info-value">${materia.horario}</span>
+                    <button class="btn-calendar" onclick="volverCalendario()">Ver calendario</button>
+                </div>
+
+                <div class="info-row">
+                    <span class="info-label">Alumnos:</span>
+                    <span class="info-value">${materia.alumnos}</span>
+                </div>
+
+                <div class="info-row">
+                    <span class="info-label">Semestre:</span>
+                    <span class="info-value">${materia.semestre}</span>
+                </div>
+
+                <div class="info-row">
+                    <span class="info-label">Paralelo:</span>
+                    <span class="info-value">${materia.paralelo}</span>
+                </div>
+            </div>
+
+            <!-- Profesor a cargo -->
+            <div class="professor-section">
+                <div class="professor-header">
+                    <h3>Profesor a cargo</h3>
+                    <span class="total-badge">${materia.profesores.length}<br>Total</span>
+                </div>
+                ${profesoresHTML}
+            </div>
+        `;
+    }
+
+    function logout() {
+        // Eliminar los datos del usuario del almacenamiento local
+        localStorage.removeItem('usuarioActual');
+        window.location.href = 'login.html';
+    }
+
+    function toggleProfileMenu() {
+        // Obtener el elemento del menú desplegable
+        const profileMenu = document.getElementById('profileMenu');
+        profileMenu.classList.toggle('active');
+    }
+
+    document.addEventListener('click', function(event) {
+        const profileBtn = document.querySelector('.profile-btn');
+        const profileMenu = document.getElementById('profileMenu');
+        
+        if (!profileBtn.contains(event.target) && !profileMenu.contains(event.target)) {
+            profileMenu.classList.remove('active');
+        }
+    });
+
+    // Redirige al estudiante de vuelta a la interfaz principal con el calendario
+    function volverCalendario() {
+        window.location.href = 'Interfazestudi.html';
+    }
+</script>
+</body>
+</html>

@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Información de Materia - ULEAM</title>
+    <link rel="stylesheet" href="Estilointerfaz.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <button class="menu-btn" onclick="toggleMenu()">☰</button>
+        <div class="logo">
+            <img src="Imagenes/LOGO-ULEAM.png" alt="ULEAM Logo">
+        </div>
+        <div class="header-icons">
+            <button class="icon-btn" onclick="alert('Notificaciones')">🔔</button>
+            <button class="icon-btn profile-btn" onclick="toggleProfileMenu()">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24">
+                    <path fill="currentColor" d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+                </svg>
+            </button>
+        </div>
+        
+        <!-- Menú desplegable de perfil -->
+        <div class="profile-menu" id="profileMenu">
+            <div class="profile-info">
+                <!-- El email se carga dinámicamente desde localStorage -->
+                <strong id="userEmail"></strong>
+                <span>Docente</span>
+            </div>
+            <hr>
+            <button onclick="logout()">Cerrar Sesión</button>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Información de la Materia -->
+        <section class="subject-info-section">
+            <!-- El contenido se carga dinámicamente -->
+        </section>
+    </main>
+
+    <script>
+        // Datos de todas las materias que imparte el docente (solo en memoria)
+        // Incluye información de estudiantes matriculados en cada materia
+        // Los datos se almacenan en memoria (no en localStorage)
+        const materiasDocenteData = {
+            'Gestion de proyecto': {
+                nombre: 'Gestion de proyecto de la tecnologia de la informacion',
+                aulas: 'INF-A-Aula 308 - INF-B-Aula de Prácticas 204',
+                alumnos: '40 estudiantes',
+                semestre: 'Quinto semestre',
+                curso: 'TI Quinto Semestre "A"',
+                estudiantes: [
+                    // Array de los estudiantes matriculados con nombre y email como ejemplo 
+                    { nombre: 'JOSE MANUEL CASTILLO LOOR', email: 'jose.castillo@uleam.edu.ec' },
+                    { nombre: 'MARÍA FERNANDA LÓPEZ GARCÍA', email: 'maria.lopez@uleam.edu.ec' },
+                    { nombre: 'CARLOS ANDRÉS MENDOZA VERA', email: 'carlos.mendoza@uleam.edu.ec' },
+                    { nombre: 'ANA LUCÍA ZAMBRANO INTRIAGO', email: 'ana.zambrano@uleam.edu.ec' },
+                    { nombre: 'PEDRO ALBERTO SOLEDISPA CASTRO', email: 'pedro.soledispa@uleam.edu.ec' }
+                ]
+            },
+            'REDES DE COMPUTADORA': {
+                nombre: 'Redes de computadora',
+                aulas: 'INF-A-Aula 305 - INF-B-Lab de Redes 201',
+                alumnos: '38 estudiantes',
+                semestre: 'Quinto semestre',
+                curso: 'TI Quinto Semestre "A"',
+                estudiantes: [
+                    { nombre: 'ROBERTO JAVIER PINARGOTE MOREIRA', email: 'roberto.pinargote@uleam.edu.ec' },
+                    { nombre: 'SANDRA JACKELINE SOLEDISPA PEREIRA', email: 'sandra.soledispa@uleam.edu.ec' },
+                    { nombre: 'LUIS EDUARDO CEDEÑO LOOR', email: 'luis.cedeno@uleam.edu.ec' },
+                    { nombre: 'DIANA CAROLINA VERA MEZA', email: 'diana.vera@uleam.edu.ec' }
+                ]
+            },
+            'MINERIA DE DATO': {
+                nombre: 'Mineria de dato',
+                aulas: 'INF-A-Aula 310 - INF-B-Lab de Datos 301',
+                alumnos: '42 estudiantes',
+                semestre: 'Quinto semestre',
+                curso: 'TI Quinto Semestre "A"',
+                estudiantes: [
+                    { nombre: 'FRANCISCO JAVIER MUÑOZ TORRES', email: 'francisco.munoz@uleam.edu.ec' },
+                    { nombre: 'GABRIELA NICOLE BRAVO SANTOS', email: 'gabriela.bravo@uleam.edu.ec' },
+                    { nombre: 'ANDRÉS FELIPE PONCE GARCÍA', email: 'andres.ponce@uleam.edu.ec' },
+                    { nombre: 'VALERIA ALEJANDRA MOREIRA LOOR', email: 'valeria.moreira@uleam.edu.ec' },
+                    { nombre: 'DIEGO ARMANDO CASTRO MENDOZA', email: 'diego.castro@uleam.edu.ec' }
+                ]
+            },
+            'Algebra': {
+                nombre: 'Algebra',
+                aulas: 'INF-A-Aula 103',
+                alumnos: '35 estudiantes',
+                semestre: 'Primer semestre',
+                curso: 'TI Primer Semestre "A"',
+                estudiantes: [
+                    { nombre: 'JUAN CARLOS VERA MOREIRA', email: 'juan.vera@uleam.edu.ec' },
+                    { nombre: 'SOFÍA ELIZABETH TORRES PÁEZ', email: 'sofia.torres@uleam.edu.ec' },
+                    { nombre: 'CRISTIAN DAVID LOOR CASTRO', email: 'cristian.loor@uleam.edu.ec' }
+                ]
+            },
+            'Fisica': {
+                nombre: 'Fisica',
+                aulas: 'INF-A-Aula 208',
+                alumnos: '33 estudiantes',
+                semestre: 'Primer semestre',
+                curso: 'TI Primer Semestre "A"',
+                estudiantes: [
+                    { nombre: 'MICHELLE ADRIANA CEDEÑO VERA', email: 'michelle.cedeno@uleam.edu.ec' },
+                    { nombre: 'KEVIN ANDRÉS ZAMBRANO LOOR', email: 'kevin.zambrano@uleam.edu.ec' },
+                    { nombre: 'JOSELYN MARÍA INTRIAGO MEZA', email: 'joselyn.intriago@uleam.edu.ec' }
+                ]
+            },
+            'POO': {
+                nombre: 'Programacion Orientada a Objetos',
+                aulas: 'INF-A-Aula 103',
+                alumnos: '30 estudiantes',
+                semestre: 'Tercer semestre',
+                curso: 'TI Tercer Semestre "B"',
+                estudiantes: [
+                    { nombre: 'BRYAN ALEXANDER MOREIRA SANTOS', email: 'bryan.moreira@uleam.edu.ec' },
+                    { nombre: 'ESTEFANÍA NICOLE PONCE VERA', email: 'estefania.ponce@uleam.edu.ec' },
+                    { nombre: 'DANIEL EDUARDO CASTRO LOOR', email: 'daniel.castro@uleam.edu.ec' }
+                ]
+            },
+            'Base de dato': {
+                nombre: 'Base de dato',
+                aulas: 'INF-A-Aula 203',
+                alumnos: '28 estudiantes',
+                semestre: 'Cuarto semestre',
+                curso: 'TI Cuarto Semestre "B"',
+                estudiantes: [
+                    { nombre: 'CAROLINA FERNANDA MENDOZA GARCÍA', email: 'carolina.mendoza@uleam.edu.ec' },
+                    { nombre: 'ALEX JAVIER SOLEDISPA TORRES', email: 'alex.soledispa@uleam.edu.ec' },
+                    { nombre: 'PAOLA ANDREA VERA CASTRO', email: 'paola.vera@uleam.edu.ec' }
+                ]
+            }
+        };
+
+        // Cargar información de la materia al iniciar
+        window.onload = function() {
+            // Recuperar los datos del usuario actual desde localStorage
+            const usuarioActual = JSON.parse(localStorage.getItem('usuarioActual'));
+            
+            if (!usuarioActual || usuarioActual.tipo !== 'docente') {
+                window.location.href = 'login.html';
+            } else {
+                document.getElementById('userEmail').textContent = usuarioActual.email;
+            }
+
+            // Obtener la materia guardada
+            // NOTA: Se usa 'materiaDocenteActual' (diferente a la vista de estudiante)
+            const materiaActual = JSON.parse(localStorage.getItem('materiaDocenteActual'));
+            
+            // Asi mismo verifica si existe una materia guardada y si esta en la base de dato
+            if (materiaActual && materiasDocenteData[materiaActual.nombre]) {
+                cargarInfoMateria(materiaActual.nombre);
+            // Si no muetsra un mensaje de error 
+            } else {
+                document.querySelector('.subject-info-section').innerHTML = `
+                    <h2 class="subject-title">No se encontró información de la materia</h2>
+                    <button class="btn-calendar" onclick="volverCalendario()">Volver al calendario</button>
+                `;
+            }
+        };
+
+        // Recibe la infromacion de la materia y genera lo que es el html con su infromacion
+        function cargarInfoMateria(nombreMateria) {
+            const materia = materiasDocenteData[nombreMateria];
+            
+            if (!materia) return;
+
+            // Construir HTML de estudiantes
+            // Usar map para iterar sobre cada estudiante y generar su tarjeta
+            let estudiantesHTML = materia.estudiantes.map(est => `
+                <div class="professor-card" style="margin-bottom: 10px;">
+                    <p class="professor-name">${est.nombre}</p>
+                    <div class="professor-contacts">
+                        <a href="mailto:${est.email}" class="contact-link">${est.email}</a>
+                    </div>
+                </div>
+            `).join('');
+
+            // Actualizar el contenido de la página
+            document.querySelector('.subject-info-section').innerHTML = `
+                <h2 class="subject-title">${materia.nombre}</h2>
+                
+                <div class="info-card">
+                    <div class="info-row">
+                        <span class="info-label">Aulas:</span>
+                        <span class="info-value">${materia.aulas}</span>
+                    </div>
+
+                    <div class="info-row">
+                        <span class="info-label">Alumnos:</span>
+                        <span class="info-value">${materia.alumnos}</span>
+                    </div>
+
+                    <div class="info-row">
+                        <span class="info-label">Semestre:</span>
+                        <span class="info-value">${materia.semestre}</span>
+                    </div>
+
+                    <div class="info-row" style="border-bottom: none;">
+                        <button class="btn-calendar" onclick="volverCalendario()">Ver calendario</button>
+                        <button class="btn-calendar" onclick="descargarLista()" style="background: #d0d0d0;">Descargar lista</button>
+                        <button class="btn-calendar" onclick="informarProblema()" style="background: #e74c3c; color: white;">Informar problema</button>
+                    </div>
+                </div>
+
+                <!-- Estudiantes -->
+                <div class="professor-section">
+                    <div class="professor-header">
+                        <h3>Estudiantes</h3>
+                        <!-- Muestra el número total de estudiantes -->
+                        <span class="total-badge">${materia.estudiantes.length}<br>Total</span>
+                    </div>
+                    <!-- Insertar las tarjetas de estudiantes generadas anteriormente -->
+                    ${estudiantesHTML}
+                </div>
+            `;
+        }
+
+        //Cerrar sesión
+        function logout() {
+            localStorage.removeItem('usuarioActual');
+            window.location.href = 'login.html';
+        }
+
+        // Alternar menu
+        function toggleProfileMenu() {
+            const profileMenu = document.getElementById('profileMenu');
+            profileMenu.classList.toggle('active');
+        }
+
+        // Cerrar menú al hacer clic fuera
+        document.addEventListener('click', function(event) {
+            const profileBtn = document.querySelector('.profile-btn');
+            const profileMenu = document.getElementById('profileMenu');
+            
+            if (!profileBtn.contains(event.target) && !profileMenu.contains(event.target)) {
+                profileMenu.classList.remove('active');
+            }
+        });
+
+        // Volver al calendario 
+        function volverCalendario() {
+            window.location.href = 'Interfazdocent.html';
+        }
+
+        // Descargar lista
+        function descargarLista() {
+            window.location.href = 'Descargar_lista.html';
+        }
+
+        //infromar problema 
+        function informarProblema() {
+            window.location.href = 'Informar_problema.html';
+        }
+    </script>
+</body>
+</html>
